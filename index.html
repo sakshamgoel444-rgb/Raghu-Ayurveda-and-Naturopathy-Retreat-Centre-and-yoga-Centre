@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Raghu Ayurveda and Naturopathy Retreat Centre</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind Config for Dark Theme -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2ecc71", // Accent green
+                        "primary-hover": "#27ae60",
+                        "background-dark": "#0f1712",
+                        "background-gradient": "#1a2f22",
+                        "glass-bg": "rgba(255, 255, 255, 0.03)",
+                        "glass-border": "rgba(255, 255, 255, 0.05)",
+                        "text-light": "#f8f9fa",
+                        "text-muted": "#adb5bd"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"]
+                    },
+                    animation: {
+                        'float-slow': 'floatY 6s ease-in-out infinite',
+                        'float-medium': 'floatY 4s ease-in-out infinite',
+                        'float-fast': 'floatY 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        floatY: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+    
+    <!-- Custom CSS for Anti-Gravity & Glassmorphism -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(135deg, #0f1712 0%, #1a2f22 100%);
+            background-attachment: fixed;
+            color: #f8f9fa;
+        }
+        .serif-font { font-family: 'Playfair Display', serif; }
+        
+        /* Tailwind Glass Utility Classes */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+        
+        .glass-nav-bg {
+            background: rgba(15, 23, 18, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="selection:bg-primary/20 min-h-screen relative overflow-x-hidden">
+
+    <!-- Ambient Background Effects -->
+    <div class="fixed w-[600px] h-[600px] rounded-full blur-[120px] bg-primary/10 -top-[20%] -left-[10%] -z-10 animate-[pulse_10s_ease-in-out_infinite]"></div>
+    <div class="fixed w-[500px] h-[500px] rounded-full blur-[120px] bg-[#1a2f22]/80 -bottom-[10%] -right-[5%] -z-10 animate-[pulse_12s_ease-in-out_infinite_reverse]"></div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 glass-nav-bg transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                <span class="material-symbols-outlined text-primary text-3xl animate-float-slow">spa</span>
+                <h1 class="text-text-light text-xl font-bold tracking-tight">Raghu Wellness</h1>
+            </div>
+            <nav class="hidden md:flex items-center gap-10">
+                <a class="text-sm font-medium text-text-light hover:text-primary transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-primary after:transition-all pointer" href="#treatments">Treatments</a>
+                <a class="text-sm font-medium text-text-light hover:text-primary transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-primary after:transition-all pointer" href="#about">About</a>
+                <a class="text-sm font-medium text-text-light hover:text-primary transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-primary after:transition-all pointer" href="#reviews">Reviews</a>
+            </nav>
+            <button class="bg-primary text-background-dark px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-primary-hover hover:shadow-[0_0_20px_rgba(46,204,113,0.5)] transition-all shadow-sm flex items-center gap-2 animate-float-medium" onclick="bookTreatment('General Consult')">
+                Book Consult
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative pt-20 pb-32 px-6 overflow-hidden" id="about">
+            <div class="max-w-4xl mx-auto text-center relative z-10">
+                <div class="inline-block glass-panel px-4 py-1.5 rounded-full text-xs font-medium text-primary border border-primary/20 mb-8 animate-float-slow">
+                    Certified Wellness Centre
+                </div>
+                
+                <h1 class="serif-font text-5xl md:text-7xl mb-6 leading-tight text-text-light">
+                    Natural Healing & <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">Holistic Wellness</span>
+                </h1>
+                
+                <p class="text-lg text-text-muted mb-12 max-w-2xl mx-auto leading-relaxed">
+                    Experience authentic Ayurveda and Naturopathy at Raghu Retreat Centre. Rejuvenate your mind and body with our traditional healing therapies.
+                </p>
+                
+                <!-- Smart Search -->
+                <div class="relative max-w-2xl mx-auto mb-8 animate-float-medium">
+                    <div class="flex items-center glass-panel rounded-full p-2 border border-glass-border hover:border-primary/50 transition-colors focus-within:border-primary focus-within:shadow-[0_0_20px_rgba(46,204,113,0.2)]">
+                        <span class="material-symbols-outlined ml-4 text-text-muted">search</span>
+                        <input class="w-full bg-transparent border-none focus:ring-0 text-text-light px-4 placeholder:text-text-muted/70 outline-none" placeholder="Search treatments (e.g., Shirodhara, Cupping)..." type="text" id="searchInput"/>
+                        <button class="bg-primary text-background-dark p-3 rounded-full flex items-center justify-center hover:scale-105 transition-transform shadow-[0_4px_15px_rgba(46,204,113,0.3)]" onclick="performSearch()">
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Quick Filters -->
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button class="px-5 py-2 glass-panel rounded-full text-sm font-medium hover:border-primary hover:text-primary transition-all animate-float-fast" style="animation-delay: 0.2s" onclick="filterTreatments('Cupping')">Cupping</button>
+                    <button class="px-5 py-2 glass-panel rounded-full text-sm font-medium hover:border-primary hover:text-primary transition-all animate-float-fast" style="animation-delay: 0.4s" onclick="filterTreatments('Basti')">Basti</button>
+                    <button class="px-5 py-2 glass-panel rounded-full text-sm font-medium hover:border-primary hover:text-primary transition-all animate-float-fast" style="animation-delay: 0.6s" onclick="filterTreatments('Detox')">Detox</button>
+                    <button class="px-5 py-2 glass-panel rounded-full text-sm font-medium hover:border-primary hover:text-primary transition-all animate-float-fast" style="animation-delay: 0.8s" onclick="filterTreatments('Pain Relief')">Pain Relief</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="py-24 px-6 relative z-10" id="treatments">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-16 text-center md:text-left">
+                    <h2 class="serif-font text-4xl mb-4 text-text-light">Our Services</h2>
+                    <div class="h-1 w-20 bg-primary rounded-full mx-auto md:mx-0"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    
+                    <!-- Card 1 -->
+                    <div class="group glass-panel rounded-2xl overflow-hidden flex flex-col hover:border-primary/50 transition-all duration-300 transform-gpu treatment-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+                        <div class="aspect-[4/3] overflow-hidden relative">
+                            <img alt="Janu Kati Basti" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://source.unsplash.com/400x300/?ayurveda,kneepain" onerror="this.src='https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80'"/>
+                            <div class="absolute top-4 right-4 glass-panel px-3 py-1 rounded-full text-xs font-semibold border-white/10">Basti</div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-background-dark to-transparent opacity-60"></div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col relative z-10 translate-z-[40px]">
+                            <h3 class="text-xl font-bold mb-2 text-text-light group-hover:text-primary transition-colors">Janu / Kati Basti</h3>
+                            <p class="text-text-muted text-sm mb-4 line-clamp-2 flex-1">Specialized oil pooling treatments for chronic knee and lower back pain management.</p>
+                            <button class="text-primary font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all self-start" onclick="bookTreatment('Janu / Kati Basti')">
+                                Book slot <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="group glass-panel rounded-2xl overflow-hidden flex flex-col hover:border-primary/50 transition-all duration-300 transform-gpu treatment-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+                        <div class="aspect-[4/3] overflow-hidden relative">
+                            <img alt="Hijama Cupping" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://source.unsplash.com/400x300/?cupping,therapy" onerror="this.src='https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&q=80'"/>
+                            <div class="absolute top-4 right-4 glass-panel px-3 py-1 rounded-full text-xs font-semibold border-white/10">Detox</div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-background-dark to-transparent opacity-60"></div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col relative z-10 translate-z-[40px]">
+                            <h3 class="text-xl font-bold mb-2 text-text-light group-hover:text-primary transition-colors">Hijama & Fire Cupping</h3>
+                            <p class="text-text-muted text-sm mb-4 line-clamp-2 flex-1">Traditional wet and dry cupping to improve blood circulation and detoxify the body.</p>
+                            <button class="text-primary font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all self-start" onclick="bookTreatment('Hijama & Fire Cupping')">
+                                Book slot <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="group glass-panel rounded-2xl overflow-hidden flex flex-col hover:border-primary/50 transition-all duration-300 transform-gpu treatment-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+                        <div class="aspect-[4/3] overflow-hidden relative">
+                            <img alt="Shirodhara" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://source.unsplash.com/400x300/?massage,oil" onerror="this.src='https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&q=80'"/>
+                            <div class="absolute top-4 right-4 glass-panel px-3 py-1 rounded-full text-xs font-semibold border-white/10">Relaxation</div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-background-dark to-transparent opacity-60"></div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col relative z-10 translate-z-[40px]">
+                            <h3 class="text-xl font-bold mb-2 text-text-light group-hover:text-primary transition-colors">Shirodhara</h3>
+                            <p class="text-text-muted text-sm mb-4 line-clamp-2 flex-1">A rhythmic pouring of herbal oil over the forehead to induce deep relaxation and mental clarity.</p>
+                            <button class="text-primary font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all self-start" onclick="bookTreatment('Shirodhara')">
+                                Book slot <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="group glass-panel rounded-2xl overflow-hidden flex flex-col hover:border-primary/50 transition-all duration-300 transform-gpu treatment-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+                        <div class="aspect-[4/3] overflow-hidden relative">
+                            <img alt="Acupuncture" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://source.unsplash.com/400x300/?acupuncture,wellness" onerror="this.src='https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=80'"/>
+                            <div class="absolute top-4 right-4 glass-panel px-3 py-1 rounded-full text-xs font-semibold border-white/10">Pain Relief</div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-background-dark to-transparent opacity-60"></div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col relative z-10 translate-z-[40px]">
+                            <h3 class="text-xl font-bold mb-2 text-text-light group-hover:text-primary transition-colors">Acupuncture</h3>
+                            <p class="text-text-muted text-sm mb-4 line-clamp-2 flex-1">Restoring energy balance and relieving pain through precision stimulation of key pressure points.</p>
+                            <button class="text-primary font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all self-start" onclick="bookTreatment('Acupuncture')">
+                                Book slot <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="group glass-panel rounded-2xl overflow-hidden flex flex-col hover:border-primary/50 transition-all duration-300 transform-gpu treatment-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+                        <div class="aspect-[4/3] overflow-hidden relative">
+                            <img alt="Leech Therapy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://source.unsplash.com/400x300/?leech,therapy,ayurvedic" onerror="this.src='https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80'"/>
+                            <div class="absolute top-4 right-4 glass-panel px-3 py-1 rounded-full text-xs font-semibold border-white/10">Purification</div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-background-dark to-transparent opacity-60"></div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col relative z-10 translate-z-[40px]">
+                            <h3 class="text-xl font-bold mb-2 text-text-light group-hover:text-primary transition-colors">Leech Therapy</h3>
+                            <p class="text-text-muted text-sm mb-4 line-clamp-2 flex-1">Ancient Jalaukavacharana therapy for purifying blood and treating skin ailments.</p>
+                            <button class="text-primary font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all self-start" onclick="bookTreatment('Leech Therapy')">
+                                Book slot <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="group glass-panel rounded-2xl overflow-hidden flex flex-col hover:border-primary/50 transition-all duration-300 transform-gpu treatment-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+                        <div class="aspect-[4/3] overflow-hidden relative">
+                            <img alt="Patra Pind Swedan" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://source.unsplash.com/400x300/?herbal,massage,spa" onerror="this.src='https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80'"/>
+                            <div class="absolute top-4 right-4 glass-panel px-3 py-1 rounded-full text-xs font-semibold border-white/10">Rejuvenation</div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-background-dark to-transparent opacity-60"></div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col relative z-10 translate-z-[40px]">
+                            <h3 class="text-xl font-bold mb-2 text-text-light group-hover:text-primary transition-colors">Patra Pind Swedan</h3>
+                            <p class="text-text-muted text-sm mb-4 line-clamp-2 flex-1">Massage with heated herbal bags to relieve joint stiffness and muscular pain.</p>
+                            <button class="text-primary font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all self-start" onclick="bookTreatment('Patra Pind Swedan')">
+                                Book slot <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="py-24 px-6 relative z-10" id="reviews">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <div class="inline-flex glass-panel px-4 py-1.5 rounded-full text-xs font-medium text-text-light border border-white/10 mb-4 items-center gap-2 animate-float-slow">
+                        <span class="material-symbols-outlined text-primary text-sm">verified</span> Verified Practitioner
+                    </div>
+                    <h2 class="serif-font text-4xl mb-4 text-text-light">Patient Stories</h2>
+                    <p class="text-primary uppercase tracking-widest text-xs font-bold">What they say about us</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <!-- Review 1 -->
+                    <div class="p-8 rounded-2xl glass-panel hover:border-primary/30 transition-all duration-300 animate-float-slow" style="animation-delay: 0.1s" data-tilt data-tilt-max="5">
+                        <div class="flex gap-1 text-primary mb-6">
+                            <span class="material-symbols-outlined font-variation-fill">star</span>
+                            <span class="material-symbols-outlined font-variation-fill">star</span>
+                            <span class="material-symbols-outlined font-variation-fill">star</span>
+                            <span class="material-symbols-outlined font-variation-fill">star</span>
+                            <span class="material-symbols-outlined font-variation-fill">star</span>
+                        </div>
+                        <p class="italic text-text-light leading-relaxed mb-6 font-light">"Excellent treatment and very supportive staff. The holistic approach helped me manage my back pain effectively."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">R</div>
+                            <div>
+                                <p class="font-bold text-sm text-text-light">Rahul Sharma</p>
+                                <p class="text-xs text-text-muted">Verified Patient</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 2 -->
+                    <div class="p-8 rounded-2xl glass-panel hover:border-primary/30 transition-all duration-300 animate-float-slow" style="animation-delay: 0.3s" data-tilt data-tilt-max="5">
+                        <div class="flex gap-1 text-primary mb-6">
+                            <span class="material-symbols-outlined font-variation-fill">star</span>
+                            <span class="material-symbols-outlined font-variation-fill">star</span>
+                            <span class="material-symbols-outlined font-variation-fill">star</span>
+                            <span class="material-symbols-outlined font-variation-fill">star</span>
+                            <span class="material-symbols-outlined font-variation-fill">star</span>
+                        </div>
+                        <p class="italic text-text-light leading-relaxed mb-6 font-light">"Highly hygienic environment and traditional methods. The Shirodhara session was the most peaceful experience I've had."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">A</div>
+                            <div>
+                                <p class="font-bold text-sm text-text-light">Anjali Verma</p>
+                                <p class="text-xs text-text-muted">Verified Patient</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 3 -->
+                    <div class="p-8 rounded-2xl glass-panel hover:border-primary/30 transition-all duration-300 animate-float-slow" style="animation-delay: 0.5s" data-tilt data-tilt-max="5">
+                        <div class="flex gap-1 text-primary mb-6">
+                            <span class="material-symbols-outlined font-variation-fill">star</span>
+                            <span class="material-symbols-outlined font-variation-fill">star</span>
+                            <span class="material-symbols-outlined font-variation-fill">star</span>
+                            <span class="material-symbols-outlined font-variation-fill">star</span>
+                            <span class="material-symbols-outlined font-variation-fill">star</span>
+                        </div>
+                        <p class="italic text-text-light leading-relaxed mb-6 font-light">"Raghu Wellness provides authentic ayurvedic therapies. The practitioners are knowledgeable and very professional."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">A</div>
+                            <div>
+                                <p class="font-bold text-sm text-text-light">Amit Gupta</p>
+                                <p class="text-xs text-text-muted">Verified Patient</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-panel border-x-0 border-b-0 py-20 px-6 mt-10 rounded-none relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-16">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="material-symbols-outlined text-primary text-3xl">spa</span>
+                        <h2 class="text-text-light text-2xl font-bold">Raghu Ayurveda & <br/>Naturopathy</h2>
+                    </div>
+                    <p class="text-text-muted max-w-md leading-relaxed">
+                        Dedicated to preserving the ancient wisdom of healing through authentic Ayurvedic practices and natural wellness solutions.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div>
+                        <h4 class="text-sm font-bold uppercase tracking-widest text-text-light mb-4">Location</h4>
+                        <p class="text-text-muted text-sm leading-relaxed flex items-start gap-2">
+                            <span class="material-symbols-outlined text-primary text-lg">location_on</span>
+                            <span>First Floor, K 6, Pallavpuram Phase 2,<br/>Modipuram, Meerut</span>
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold uppercase tracking-widest text-text-light mb-4">Timings</h4>
+                        <p class="text-text-muted text-sm leading-relaxed flex items-start gap-2 mb-2">
+                            <span class="material-symbols-outlined text-primary text-lg">schedule</span>
+                            <span>9:00 AM - 8:30 PM<br/>Monday to Sunday</span>
+                        </p>
+                        <p class="text-text-muted text-sm leading-relaxed flex items-center gap-2 mt-4 cursor-pointer hover:text-primary transition-colors" onclick="window.location.href='tel:+919876543210'">
+                            <span class="material-symbols-outlined text-primary text-lg">call</span>
+                            <span>+91 98765 43210</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center pt-10 border-t border-glass-border gap-6">
+                <p class="text-text-muted text-xs">© 2026 Raghu Wellness. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a class="text-text-muted hover:text-primary hover:-translate-y-1 transition-all" href="#" onclick="event.preventDefault(); alert('Redirecting to Instagram...')"><span class="material-symbols-outlined">public</span></a>
+                    <a class="text-text-muted hover:text-primary hover:-translate-y-1 transition-all" href="#" onclick="event.preventDefault(); alert('Redirecting to Email...')"><span class="material-symbols-outlined">alternate_email</span></a>
+                    <a class="text-text-muted hover:text-primary hover:-translate-y-1 transition-all" href="#" onclick="event.preventDefault(); alert('Opening share dialog...')"><span class="material-symbols-outlined">share</span></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vanilla Tilt JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    
+    <!-- Custom Interactive Scripts -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.4)';
+                nav.style.background = 'rgba(10, 15, 12, 0.85)';
+            } else {
+                nav.style.boxShadow = 'none';
+                nav.style.background = 'rgba(15, 23, 18, 0.7)';
+            }
+        });
+
+        // Initialize VanillaTilt explicitly
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof VanillaTilt !== 'undefined') {
+                VanillaTilt.init(document.querySelectorAll(".treatment-card"), {
+                    max: 10,
+                    speed: 400,
+                    glare: true,
+                    "max-glare": 0.2,
+                });
+            }
+        });
+
+        // Search Functionality
+        function performSearch() {
+            const searchInput = document.getElementById('searchInput');
+            const query = searchInput.value.trim();
+            if(query) {
+                alert(`Searching for: ${query}\n(Backend integration pending)`);
+                searchInput.value = '';
+            } else {
+                searchInput.focus();
+            }
+        }
+
+        // Add Enter key support for search
+        document.getElementById('searchInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        // Filter Functionality
+        function filterTreatments(category) {
+            alert(`Filtering treatments by: ${category}\n(Scrolls to treatments section)`);
+            document.getElementById('treatments').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Booking Functionality
+        async function bookTreatment(treatmentName) {
+            try {
+                const response = await fetch('/api/book', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ treatment: treatmentName })
+                });
+                if (response.ok) {
+                    const result = await response.json();
+                    alert(`✅ SUCCESS: ${result.message}\n(Backend processed logic for: ${treatmentName})`);
+                } else {
+                    alert(`Opening booking portal for: ${treatmentName}`);
+                }
+            } catch (err) {
+                // Fallback if running without local server
+                alert(`Demo booking for: ${treatmentName}\n(Start server.py to see backend log)`);
+            }
+        }
+    </script>
+</body>
+</html>
