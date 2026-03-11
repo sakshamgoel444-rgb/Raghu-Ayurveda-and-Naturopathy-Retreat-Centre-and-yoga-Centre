@@ -43,7 +43,7 @@ raghu-wellness/
 
 ## Features
 
-- **Dark Mode Anti-Gravity Theme** — Deep green gradient backgrounds with vibrant `#2ecc71` accents
+- **Dark Mode  Theme** — Deep green gradient backgrounds with vibrant `#2ecc71` accents
 - **Glassmorphism** — Frosted glass panels using `backdrop-filter: blur()`
 - **Floating Animations** — Continuous up-and-down CSS keyframe animations
 - **3D Tilt Cards** — Interactive hover effects via Vanilla Tilt JS
